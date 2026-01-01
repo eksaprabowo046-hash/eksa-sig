@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      SIG Realisasi Penerimaan Pajak Bumi dan Bangunan Kabupaten Blora 2020-2022
+    </title>
+    <meta
+      name="description"
+      content="Sistem Informasi Geografis Pemetaan dan Analisis Spasial Realisasi Penerimaan Pajak Bumi dan Bangunan Kabupaten Blora Tahun 2020 dan 2022"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .map-container {
+        height: 600px;
+      }
+      @media (max-width: 768px) {
+        .map-container {
+          height: 400px;
+        }
+      }
+      /* Styling tabel */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      .data-table th,
+      .data-table td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center; /* Align tengah untuk semua sel */
+      }
+      .data-table th {
+        background-color: #eef2ff;
+        font-weight: 600;
+      }
+      .data-table tr:nth-child(even) {
+        background-color: #f9fafb;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <h1 class="text-2xl font-bold text-indigo-700">SIG PBB Blora</h1>
+        <div class="space-x-8 hidden md:flex">
+          <a
+            href="#beranda"
+            class="hover:text-indigo-600 transition font-medium"
+            >Beranda</a
+          >
+          <a href="#peta" class="hover:text-indigo-600 transition font-medium"
+            >Peta Perbandingan</a
+          >
+          <a
+            href="#kesimpulan"
+            class="hover:text-indigo-600 transition font-medium"
+            >Kesimpulan</a
+          >
+        </div>
+        <div class="md:hidden flex space-x-4">
+          <a href="#beranda" class="text-sm">Beranda</a>
+          <a href="#peta" class="text-sm">Peta</a>
+          <a href="#kesimpulan" class="text-sm">Kesimpulan</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero / Beranda -->
+    <section
+      id="beranda"
+      class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white py-24"
+    >
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <h2 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+          Sistem Informasi Geografis<br />
+          Pemetaan dan Analisis Spasial Realisasi Penerimaan Pajak Bumi dan
+          Bangunan
+        </h2>
+        <p class="text-xl md:text-2xl mb-10 opacity-90">
+          Kabupaten Blora Tahun 2020 dan 2022
+        </p>
+        <div
+          class="max-w-3xl mx-auto bg-white/10 backdrop-blur-sm rounded-2xl p-8 md:p-12"
+        >
+          <h3 class="text-2xl md:text-3xl font-semibold mb-6">
+            Tujuan Pembuatan Website Ini
+          </h3>
+          <p class="text-lg leading-relaxed">
+            Website ini dikembangkan untuk memvisualisasikan distribusi spasial
+            realisasi penerimaan Pajak Bumi dan Bangunan (PBB) di seluruh
+            kecamatan Kabupaten Blora melalui peta tematik berbasis Sistem
+            Informasi Geografis (SIG). Dengan membandingkan data tahun 2020 dan
+            2022, website ini bertujuan untuk mengidentifikasi pola pertumbuhan,
+            ketimpangan antarwilayah, serta memberikan dasar visual bagi
+            perencanaan kebijakan pajak dan optimalisasi Pendapatan Asli Daerah
+            (PAD) yang lebih tepat sasaran.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Peta Perbandingan -->
+    <section id="peta" class="py-20 bg-gray-100">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">
+          Peta Tematik Realisasi Penerimaan PBB
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Peta 2020 -->
+          <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div class="bg-indigo-700 text-white text-center py-5">
+              <h3 class="text-2xl font-bold">Tahun 2020</h3>
+            </div>
+            <div class="map-container">
+              <iframe
+                src="2020/index.html"
+                width="100%"
+                height="100%"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Peta 2022 -->
+          <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div class="bg-purple-700 text-white text-center py-5">
+              <h3 class="text-2xl font-bold">Tahun 2022</h3>
+            </div>
+            <div class="map-container">
+              <iframe
+                src="2022/index.html"
+                width="100%"
+                height="100%"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Data 2020 -->
+        <div class="mt-16">
+          <h3 class="text-3xl font-bold text-center mb-8 text-gray-800">
+            Data Realisasi Penerimaan PBB Tahun 2020
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kecamatan</th>
+                  <th>Realisasi PBB (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Jati</td>
+                  <td>955.893,04</td>
+                </tr>
+                <tr>
+                  <td>Randublatung</td>
+                  <td>841.112,93</td>
+                </tr>
+                <tr>
+                  <td>Kradenan</td>
+                  <td>655.253,63</td>
+                </tr>
+                <tr>
+                  <td>Kedungtuban</td>
+                  <td>1.503.084,38</td>
+                </tr>
+                <tr>
+                  <td>Cepu</td>
+                  <td>1.504.623,75</td>
+                </tr>
+                <tr>
+                  <td>Sambong</td>
+                  <td>393.269,81</td>
+                </tr>
+                <tr>
+                  <td>Jiken</td>
+                  <td>509.469,93</td>
+                </tr>
+                <tr>
+                  <td>Bogorejo</td>
+                  <td>1.250.875,95</td>
+                </tr>
+                <tr>
+                  <td>Jepon</td>
+                  <td>1.823.190,49</td>
+                </tr>
+                <tr>
+                  <td>Blora</td>
+                  <td>903.477,12</td>
+                </tr>
+                <tr>
+                  <td>Banjarejo</td>
+                  <td>968.927,10</td>
+                </tr>
+                <tr>
+                  <td>Tunjungan</td>
+                  <td>1.112.732,47</td>
+                </tr>
+                <tr>
+                  <td>Japah</td>
+                  <td>1.467.379,25</td>
+                </tr>
+                <tr>
+                  <td>Ngawen</td>
+                  <td>1.591.751,87</td>
+                </tr>
+                <tr>
+                  <td>Kunduran</td>
+                  <td>540.329,61</td>
+                </tr>
+                <tr>
+                  <td>Todanan</td>
+                  <td>670.711,71</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tabel Data 2022 -->
+        <div class="mt-16">
+          <h3 class="text-3xl font-bold text-center mb-8 text-gray-800">
+            Data Realisasi Penerimaan PBB Tahun 2022
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kecamatan</th>
+                  <th>Realisasi PBB (Rp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Jati</td>
+                  <td>975.517,85</td>
+                </tr>
+                <tr>
+                  <td>Randublatung</td>
+                  <td>993.724,40</td>
+                </tr>
+                <tr>
+                  <td>Kradenan</td>
+                  <td>648.976,82</td>
+                </tr>
+                <tr>
+                  <td>Kedungtuban</td>
+                  <td>1.504.744,69</td>
+                </tr>
+                <tr>
+                  <td>Cepu</td>
+                  <td>1.660.405,54</td>
+                </tr>
+                <tr>
+                  <td>Sambong</td>
+                  <td>394.700,46</td>
+                </tr>
+                <tr>
+                  <td>Jiken</td>
+                  <td>524.146,97</td>
+                </tr>
+                <tr>
+                  <td>Bogorejo</td>
+                  <td>658.803,98</td>
+                </tr>
+                <tr>
+                  <td>Jepon</td>
+                  <td>1.348.460,38</td>
+                </tr>
+                <tr>
+                  <td>Blora</td>
+                  <td>2.519.352,28</td>
+                </tr>
+                <tr>
+                  <td>Banjarejo</td>
+                  <td>949.554,41</td>
+                </tr>
+                <tr>
+                  <td>Tunjungan</td>
+                  <td>1.049.218,76</td>
+                </tr>
+                <tr>
+                  <td>Japah</td>
+                  <td>548.855,92</td>
+                </tr>
+                <tr>
+                  <td>Ngawen</td>
+                  <td>1.098.105,32</td>
+                </tr>
+                <tr>
+                  <td>Kunduran</td>
+                  <td>1.579.785,60</td>
+                </tr>
+                <tr>
+                  <td>Todanan</td>
+                  <td>1.645.388,31</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kesimpulan -->
+    <section
+      id="kesimpulan"
+      class="py-20 bg-gradient-to-r from-indigo-600 to-purple-700 text-white"
+    >
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <h2 class="text-4xl md:text-5xl font-bold mb-12">Kesimpulan</h2>
+        <div
+          class="bg-white/10 backdrop-blur-md rounded-3xl p-10 md:p-14 text-lg md:text-xl leading-relaxed space-y-8"
+        >
+          <p class="text-xl">
+            Berdasarkan analisis spasial menggunakan Sistem Informasi Geografis
+            (SIG) terhadap data realisasi penerimaan Pajak Bumi dan Bangunan
+            (PBB) Kabupaten Blora,
+            <strong class="text-yellow-100 text-2xl"
+              >tercatat peningkatan sebesar 8,43% dari tahun 2020 ke
+              2022</strong
+            >, namun distribusi tetap tidak merata antar kecamatan.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-8 my-8 text-center">
+            <div class="bg-white/20 rounded-xl py-6">
+              <p class="text-4xl font-bold">Rp16.692.083</p>
+              <p>Total Realisasi 2020</p>
+            </div>
+            <div class="bg-white/20 rounded-xl py-6">
+              <p class="text-4xl font-bold">Rp18.099.742</p>
+              <p>Total Realisasi 2022</p>
+            </div>
+            <div class="bg-white/20 rounded-xl py-6">
+              <p class="text-4xl font-bold text-green-200">+8,43%</p>
+              <p>Pertumbuhan (2 tahun)</p>
+            </div>
+          </div>
+
+          <p>
+            Kecamatan pusat seperti Blora, Cepu, dan Todanan menunjukkan
+            realisasi tinggi, sementara kecamatan di wilayah selatan seperti
+            Kradenan dan Sambong konsisten berada pada kelas rendah. Pola ini
+            mencerminkan ketimpangan spasial yang dipengaruhi oleh urbanisasi,
+            aksesibilitas, dan intensitas penggunaan lahan. SIG terbukti efektif
+            sebagai alat identifikasi dan visualisasi untuk mendukung kebijakan
+            pemerataan pendapatan pajak daerah.
+          </p>
+
+          <p class="font-medium mt-8">
+            Website statis ini diharapkan menjadi media diseminasi informasi
+            yang mudah diakses oleh masyarakat, akademisi, dan pemangku
+            kebijakan dalam memahami dinamika fiskal Kabupaten Blora secara
+            spasial.
+          </p>
+        </div>
+
+        <p class="mt-12 text-sm opacity-80">
+          © 2025 Eksa Prabbowo Federicha – Universitas PGRI Semarang<br />
+          Data Sumber: Badan Pusat Statistik Kabupaten Blora Tahun 2020 & 2022
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
